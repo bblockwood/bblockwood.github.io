@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Seminar</title>
+    <!-- The app that lived here moved to /seminar/ (2026-11-29). This page forwards old bookmarks
+         and links, keeping anything after # (a talk's link), which never leaves the browser. -->
+    <script>
+      // A browser that used the old app may still hold its offline copy for this address: drop it.
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.getRegistrations().then(function (all) {
+          all.forEach(function (r) {
+            if (new URL(r.scope).pathname.indexOf("/talks") === 0) r.unregister();
+          });
+        }).catch(function () {});
+      }
+      location.replace("/seminar/" + location.hash);
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=/seminar/" /></noscript>
+  </head>
+  <body>
+    <p>This page has moved: <a href="/seminar/">open Seminar</a>.</p>
+  </body>
+</html>
